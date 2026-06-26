@@ -17,11 +17,9 @@ if (Test-Path $SkillsRoot -PathType Container) {
 
 foreach ($skillFile in $skillFiles) {
     $skillRoot = Split-Path -Parent $skillFile.FullName
-    $refDir = Join-Path $skillRoot "references"
-    if (-not (Test-Path $refDir -PathType Container)) { continue }
 
-    $items = Get-ChildItem -Path $refDir -Recurse -File | Where-Object {
-        $_.FullName -notmatch '\\\.git\\'
+    $items = Get-ChildItem -Path $skillRoot -Recurse -File | Where-Object {
+        $_.FullName -notmatch '\\\.git\\' -and $_.Name -ne 'SKILL.md'
     }
 
     foreach ($item in $items) {
@@ -30,23 +28,15 @@ foreach ($skillFile in $skillFiles) {
             continue
         }
         
-        if ($name -notmatch "^[a-z0-9]+(?:-[a-z0-9]+)*$") {
-            $errors += "Invalid naming convention in references/ (must be kebab-case): $($item.FullName)"
-        }
-    }
-    
-    $scriptsDir = Join-Path $skillRoot "scripts"
-    if (Test-Path $scriptsDir -PathType Container) {
-        $scriptItems = Get-ChildItem -Path $scriptsDir -Recurse -File | Where-Object {
-            $_.FullName -notmatch '\\\.git\\'
-        }
-        foreach ($item in $scriptItems) {
-            $name = [System.IO.Path]::GetFileNameWithoutExtension($item.Name)
-            if ($name -eq "") {
-                continue
+        $relativePath = $item.FullName.Substring($skillRoot.Length + 1).Replace('\', '/')
+        
+        if ($relativePath -match "^scripts/") {
+            if ($name -notmatch "^[a-z0-9]+(?:-[a-z0-9]+)*$" -and $name -notmatch "^[a-z0-9_]+(?:\.cpython-\d+)?$") {
+                $errors += "Invalid naming convention in scripts/ (must be kebab-case or snake_case): $($item.FullName)"
             }
+        } else {
             if ($name -notmatch "^[a-z0-9]+(?:-[a-z0-9]+)*$") {
-                $errors += "Invalid naming convention in scripts/ (must be kebab-case): $($item.FullName)"
+                $errors += "Invalid naming convention outside scripts/ (must be kebab-case): $($item.FullName)"
             }
         }
     }
