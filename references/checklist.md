@@ -1,0 +1,7 @@
+- [ ] Ensure directory structure is mapped
+- [ ] Ensure SKILL.md adheres to schema
+- [ ] Ensure assets adhere to templates
+- [ ] Ensure references adhere to schemas
+- [ ] Ensure scripts adhere to schemas
+- [ ] Run validation scripts successfully
+- [ ] Handover and confirm with user
