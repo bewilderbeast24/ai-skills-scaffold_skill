@@ -1,0 +1,22 @@
+[
+  {
+    "name": "sequential",
+    "description": "A linear, step-by-step pipeline for straightforward automation tasks.",
+    "guidelines_path": "assets/structures/sequential/skill-standard.md"
+  },
+  {
+    "name": "conditional",
+    "description": "A workflow with decision points and optional stages based on logic or input.",
+    "guidelines_path": "assets/structures/conditional/skill-standard.md"
+  },
+  {
+    "name": "selection",
+    "description": "Allows the user to choose from multiple distinct operational paths or modes.",
+    "guidelines_path": "assets/structures/selection/skill-standard.md"
+  },
+  {
+    "name": "iterative",
+    "description": "A workflow designed to repeat a set of actions over a list of items or until a condition is met.",
+    "guidelines_path": "assets/structures/iterative/skill-standard.md"
+  }
+]
